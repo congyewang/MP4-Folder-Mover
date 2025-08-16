@@ -1,0 +1,57 @@
+# MP4文件夹扫描器配置文件
+
+[scanner]
+# 扫描间隔（分钟）
+scan_interval_minutes = 30
+
+# 日志级别 (DEBUG, INFO, WARNING, ERROR)
+log_level = "INFO"
+
+# 文件夹监控配置
+# 可以配置多个监控任务，每个任务包含源文件夹和目标文件夹
+[[monitor_folders]]
+name = "italy"
+source_folder = "/Users/congyewang/Code/PythonProjects/Monitor-Downloads/recordings"
+destination_folder = "/Volumes/Disk/italy/recordings"
+enabled = true
+
+[[monitor_folders]]
+name = "greece"
+source_folder = "/Users/congyewang/Code/PythonProjects/Monitor-Downloads/experiments/greece/recordings"
+destination_folder = "/Volumes/Disk/greece/recordings"
+enabled = true
+
+[[monitor_folders]]
+name = "jordan"
+source_folder = "/Users/congyewang/Code/PythonProjects/Monitor-Downloads/experiments/jordan/recordings"
+destination_folder = "/Volumes/Disk/jordan/recordings"
+enabled = true
+
+[[monitor_folders]]
+name = "malta"
+source_folder = "/Users/congyewang/Code/PythonProjects/Monitor-Downloads/experiments/malta/recordings"
+destination_folder = "/Volumes/Disk/malta/recordings"
+enabled = true
+
+[[monitor_folders]]
+name = "peru"
+source_folder = "/Users/congyewang/Code/PythonProjects/Monitor-Downloads/experiments/peru/recordings"
+destination_folder = "/Volumes/Disk/peru/recordings"
+enabled = true
+
+# 可选：更多高级配置
+[advanced]
+# 是否在移动前创建备份
+create_backup = false
+
+# 移动时如果目标文件夹已存在的处理方式 ("rename", "skip", "overwrite")
+conflict_resolution = "rename"
+
+# 支持的视频文件扩展名（除了mp4）
+additional_video_extensions = [".avi", ".mkv", ".mov", ".wmv"]
+
+# 是否递归扫描子文件夹的子文件夹
+recursive_scan = false
+
+# 并发处理监控任务（同时处理多个文件夹）
+concurrent_processing = true
